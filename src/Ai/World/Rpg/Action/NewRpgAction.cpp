@@ -447,8 +447,9 @@ bool NewRpgWanderNpcAction::Execute(Event /*event*/)
             {
                 constexpr uint32 MIN_VENDOR_BALANCE = 1000;  // 10 silver
 
-                if (creature->HasNpcFlag(UNIT_NPC_FLAG_VENDOR) && AI_VALUE(bool, "can sell"))
+                if (creature->HasNpcFlag(UNIT_NPC_FLAG_VENDOR) && AI_VALUE(bool, "can sell") && !botAI->IsAltBot())
                 {
+                    // Altbots (a player's own characters) must not auto-buy or auto-sell; random bots still do.
                     botAI->DoSpecificAction("sell", Event("sell", "vendor"), true);
 
                     // Buying sorts the vendor list through the weight calculator; skip it for
